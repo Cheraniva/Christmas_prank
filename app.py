@@ -4,7 +4,7 @@ import turso_serverless
 from flask import Flask, render_template, request, redirect, flash
 
 app = Flask(__name__)
-app.secret_key = os.getenv("FLASK_SECRET", "local-dev-secret")
+app.secret_key = os.getenv("FLASK_SECRET", "christmas-demo-local-key")
 
 
 def get_db():
@@ -53,6 +53,9 @@ def submit():
         flash("Input is too long.")
         return redirect("/login")
 
+    # Create the table if it doesn't exist
+    init_db()
+
     conn = get_db()
 
     conn.execute(
@@ -74,5 +77,4 @@ def surprise():
 
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
