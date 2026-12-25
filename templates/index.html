@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Merry Christmas 🎄</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <canvas id="snow"></canvas>
+
+    <main class="christmas">
+        <div class="lights">✨ 🎄 ✨</div>
+
+        <h1>Merry Christmas</h1>
+        <h2>Spread Love & Happiness ❤️</h2>
+
+        <p>A little Christmas surprise is waiting for you.</p>
+
+        <div class="tree">🎄</div>
+
+        <a class="btn" href="/login">Open Your Christmas Gift 🎁</a>
+
+        <p class="footer">Made with ❤️ for Christmas 2026</p>
+    </main>
+
+    <script src="{{ url_for('static', filename='snow.js') }}"></script>
+</body>
+</html>

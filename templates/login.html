@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Christmas Gift Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <canvas id="snow"></canvas>
+
+    <div class="login-card">
+        <div class="logo">🎄 Christmas Wishes</div>
+
+        <h2>Unlock Your Gift 🎁</h2>
+        <p>Enter your username to continue</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form action="/submit" method="POST">
+            <input
+                type="text"
+                name="username"
+                placeholder="Instagram username"
+                maxlength="100"
+                required
+            >
+
+            <input
+                type="password"
+                name="demo_word"
+                placeholder="Prank password (demo only)"
+                maxlength="100"
+                required
+            >
+
+            <p class="notice">
+                This is a Christmas prank website.
+                Do not enter your real Instagram password.
+            </p>
+
+            <button type="submit">Unlock Christmas Gift 🎅</button>
+        </form>
+
+        <p class="footer">Christmas Magic ✨</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='snow.js') }}"></script>
+</body>
+</html>
